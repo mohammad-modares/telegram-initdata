@@ -65,6 +65,10 @@ The middleware reads the `x-telegram-init-data` header (configurable), and:
 
 It fails closed: without a bot token there is no dev backdoor that trusts the client.
 
+## Examples
+
+- [`examples/node-http.ts`](./examples/node-http.ts) — a complete, dependency-free Node.js `http` server: `GET /api/me` validates the `x-telegram-init-data` header (1-hour freshness window), returns the signed user on success, and a machine-readable `reason` on failure. Run it with `BOT_TOKEN=<your-bot-token> npx tsx examples/node-http.ts`.
+
 ## API
 
 ### `validateInitData(initData, botToken, options?)`
