@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest an improvement or a new capability
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This package stays zero-dependency and focused on server-side
+        `initData` validation. Requests that keep that shape — and come
+        from a real Mini App use case — are the most likely to land.
+        Never include a bot token or real `initData` string.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: The Mini App scenario, not just the API you imagine.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+      description: Including workarounds you use today.

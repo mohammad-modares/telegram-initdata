@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/mohammad-modares/telegram-initdata/security/advisories/new
+    about: Report privately — never paste a bot token or real initData in a public issue.

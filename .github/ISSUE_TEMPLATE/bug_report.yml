@@ -1,0 +1,58 @@
+name: Bug report
+description: Something validates incorrectly or behaves unexpectedly
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste your bot token or a real `initData` string here.**
+        A real `initData` is a bearer credential until it expires, and a
+        leaked bot token lets anyone forge valid data. Reproduce with a
+        synthetic token and self-signed fixture (see `test/`), or redact
+        the `hash` and user fields. For security vulnerabilities, use
+        **Security → Report a vulnerability** instead of a public issue.
+  - type: input
+    id: version
+    attributes:
+      label: telegram-initdata version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node.js version
+      placeholder: "20.x"
+    validations:
+      required: true
+  - type: dropdown
+    id: entrypoint
+    attributes:
+      label: Which entry point?
+      options:
+        - validateInitData / parseInitData (telegram-initdata)
+        - requireTelegramAuth (telegram-initdata/express)
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Synthetic token and self-signed initData only — no real secrets.
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the failure `reason` if validation rejected the data.
+    validations:
+      required: true
